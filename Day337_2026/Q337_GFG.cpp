@@ -1,0 +1,28 @@
+class Solution {
+    bool isSafe(int node, vector<vector<int>> &adj, vector<int> &color, int c) {
+        for (int neigh : adj[node]) {
+            if (color[neigh] == c) return false;
+        }
+        return true;
+    }
+
+    bool solve(int node, vector<vector<int>> &adj, int m, vector<int> &color) {
+        if (node == (int)adj.size()) return true;
+        for (int c = 1; c <= m; c++) {
+            if (isSafe(node, adj, color, c)) {
+                color[node] = c;
+                if (solve(node + 1, adj, m, color)) return true;
+                color[node] = 0;
+            }
+        }
+        return false;
+    }
+  public:
+    bool graphColoring(vector<vector<int>> &adj, int m) {
+        // Q. M-Coloring Problem
+        // code here
+        int V = adj.size();
+        vector<int> color(V, 0);
+        return solve(0, adj, m, color);
+    }
+};
